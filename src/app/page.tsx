@@ -1,69 +1,106 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ContactForm } from "@/components/contact-form";
+import { JsonLd } from "@/components/json-ld";
+import { cases } from "@/content/cases";
+import { principles, site } from "@/content/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: site.name,
+          jobTitle: site.role,
+          url: site.url,
+          email: `mailto:${site.email}`,
+          sameAs: [site.links.github, site.links.linkedin],
+          knowsAbout: site.skills,
+        }}
+      />
+
+      <section className="container-page pb-20 pt-16 sm:pt-24">
+        <p className="eyebrow">{site.role}</p>
+        <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight sm:text-6xl">
+          Web products that load fast, rank well and never lose a lead.
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          I&apos;m Isabelle, a full stack engineer with 7 years of experience. {site.tagline}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Link href="#work" className="button">See my work</Link>
+          <Link href="#contact" className="link font-medium">Get in touch</Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <p className="mt-10 text-sm text-muted">{site.location}</p>
+      </section>
+
+      <section id="work" aria-labelledby="work-title" className="container-page scroll-mt-8">
+        <h2 id="work-title" className="text-3xl font-semibold">Selected work</h2>
+        <p className="mt-3 max-w-2xl text-muted">
+          Each case study explains the decisions behind the work, the trade-offs, and what came of it.
+        </p>
+        <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          {cases.map((item) => (
+            <li key={item.slug}>
+              <article className="group relative flex h-full flex-col rounded-xl border border-line bg-surface p-7 transition-shadow hover:shadow-[0_8px_30px_-12px_rgba(29,26,23,0.25)]">
+                <p className="text-sm text-muted">{item.year}</p>
+                <h3 className="mt-2 text-2xl font-semibold leading-snug">
+                  <Link href={`/work/${item.slug}`} className="after:absolute after:inset-0 group-hover:text-accent-strong">
+                    {item.title}
+                  </Link>
+                </h3>
+                <p className="mt-3 leading-relaxed text-muted">{item.summary}</p>
+                <ul className="mt-5 grid gap-1.5 text-sm">
+                  {item.highlights.map((highlight) => (
+                    <li key={highlight} className="flex gap-2">
+                      <span aria-hidden="true" className="text-accent">●</span>
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-auto pt-6 text-sm font-medium text-accent-strong">
+                  Read the case study <span aria-hidden="true">→</span>
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="approach" aria-labelledby="approach-title" className="container-page mt-24 scroll-mt-8">
+        <h2 id="approach-title" className="text-3xl font-semibold">How I work</h2>
+        <ol className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+          {principles.map((principle, index) => (
+            <li key={principle.title} className="border-t border-line pt-5">
+              <p className="font-serif text-sm text-accent-strong">0{index + 1}</p>
+              <h3 className="mt-1 text-xl font-semibold">{principle.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{principle.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-12">
+          <h3 className="text-sm font-semibold uppercase tracking-widest text-muted">Tools I use most</h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {site.skills.map((skill) => (
+              <li key={skill} className="chip">{skill}</li>
+            ))}
+          </ul>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title" className="container-page mt-24 scroll-mt-8">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.2fr]">
+          <div>
+            <h2 id="contact-title" className="text-3xl font-semibold">Let&apos;s talk</h2>
+            <p className="mt-3 max-w-md leading-relaxed text-muted">
+              Have a role or a project in mind? Send a message, or reach me at{" "}
+              <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.
+            </p>
+          </div>
+          <ContactForm email={site.email} />
+        </div>
+      </section>
+    </>
   );
 }
