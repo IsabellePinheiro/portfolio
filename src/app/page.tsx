@@ -30,7 +30,7 @@ export default function Home() {
         </p>
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {cases.map((item) => (
-            <li key={item.slug}>
+            <li key={item.slug} className="md:last:odd:col-span-2">
               <article className="group relative flex h-full flex-col rounded-xl border border-line bg-surface p-7 transition-shadow hover:shadow-[0_8px_30px_-12px_rgba(84,26,26,0.25)]">
                 <p className="text-sm text-muted">{item.year}</p>
                 <h3 className="mt-2 text-2xl font-semibold leading-snug">

@@ -87,12 +87,13 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: "charting-module",
+    figure: "chart-layers",
     title: "A charting and reporting module at the core of a B2B SaaS",
     summary:
       "Architected from scratch at CRED, a US sales-intelligence startup: 10+ chart types on real-time data, shipped to every paying customer.",
     role: "Architecture and frontend lead for the module",
     year: "2024 – 2026",
-    stack: ["React", "Next.js", "TypeScript", "GraphQL / Apollo", "ECharts", "Storybook", "Playwright"],
+    stack: ["React", "Next.js", "TypeScript", "GraphQL / Apollo", "ECharts"],
     highlights: [
       "10+ chart types across 8+ business domains",
       "Shipped to all ~30 paying client accounts",
@@ -104,28 +105,82 @@ export const cases: CaseStudy[] = [
     ],
     problem: [
       "Support many chart types across very different data domains without building a new component for every report.",
-      "Stay fast with real-time data and large datasets.",
-      "Make it easy for the rest of the team to add new reports safely.",
+      "Keep reports fast with real-time data and large datasets.",
+      "Stay flexible about the charting library, which the team was likely to change.",
     ],
     decisions: [
       {
-        choice: "A shared, configuration-driven chart layer",
-        why: "New reports reuse one set of building blocks instead of one-off components, which kept behavior and design consistent and made new chart types cheaper to add.",
+        choice: "Three layers instead of one component per report",
+        why: "A generic chart component takes the saved chart type and settings, handles data, filters and drill-down, and picks the right chart. Below it, one component per chart type. At the base, an internal wrapper around the charting engine. New reports reuse the same building blocks.",
       },
       {
-        choice: "ECharts as the rendering engine",
-        why: "It covers a wide range of chart types and handles large datasets well, so the team could focus on the product instead of drawing code.",
+        choice: "Load only what a report uses",
+        why: "Each chart type is loaded on demand, and the engine wrapper registers only the chart modules in use, so pages don't pay for charts they don't show.",
       },
       {
-        choice: "Components documented in Storybook and critical flows covered by Playwright",
-        why: "Other engineers could build on the module with confidence, and regressions in key reports were caught before release.",
+        choice: "Screens never talk to the chart library directly",
+        why: "When the team standardized on ECharts, moving away from the previous library for canvas rendering, better handling of large datasets and more chart types, the wrappers kept the same API. Switching libraries touched very little screen code.",
       },
     ],
     results: [
       "Shipped to all ~30 paying client accounts and used as a core selling point in every demo.",
-      "Became a shared foundation the wider team built on.",
+      "A library migration that stayed inside the module instead of spreading across every screen.",
     ],
-    note: "This work is under a confidentiality agreement, so there are no screenshots, code or internal data here. I'm happy to walk through the decisions in conversation.",
+    note: "This work is under a confidentiality agreement, so there are no screenshots, code or internal names here. The diagram shows the structure only. I'm happy to walk through the decisions in conversation.",
+  },
+  {
+    slug: "scoring-platform",
+    figure: "justification-flow",
+    title: "A self-serve scoring platform, from API to UI",
+    summary:
+      "A full-stack feature at CRED: account managers build weighted scores for companies and people on their own, with AI-generated justifications for each factor.",
+    role: "API, data model and UI",
+    year: "2024 – 2026",
+    stack: ["Node.js", "TypeScript", "GraphQL", "PostgreSQL", "React", "Background jobs"],
+    highlights: [
+      "GraphQL API and PostgreSQL data model",
+      "Retry-safe creation: one click, one score",
+      "AI justifications that never spin forever",
+    ],
+    context: [
+      "Account managers at CRED needed scores tailored to each customer, such as which companies or people best matched an ideal profile. Every new score depended on the data-science team.",
+    ],
+    problem: [
+      "Let non-technical users define a score: its factors and weights, who it applies to, and when it runs.",
+      "Run calculations asynchronously through the data pipeline and show their progress.",
+      "Explain each factor with AI without leaving people staring at a spinner.",
+    ],
+    decisions: [
+      {
+        choice: "One GraphQL API for the whole lifecycle",
+        why: "Create and edit scores, factors and where they apply; browse a catalog of available factors; preview before saving; run with live status updates and history; request AI justifications; map the result to a CRM field. A separate endpoint exports runs as CSV.",
+      },
+      {
+        choice: "Scores saved as regular custom fields",
+        why: "The result is stored like any other field, so the product's existing filters and sorting worked with it from day one.",
+      },
+      {
+        choice: "Every run keeps a copy of its rules",
+        why: "Each run stores the filters and factors it used, so you can always tell how a score was calculated, even after someone edits it.",
+      },
+      {
+        choice: "Creation that's atomic and retry-safe",
+        why: "The score, its factors and where it applies are created in one transaction, with an idempotency key per click and a partial unique index. A network retry never creates a duplicate.",
+      },
+      {
+        choice: "AI justifications: faster, and failures that stick",
+        why: "Requests are saved and queued. Each one used to start a new service instance, so most of the wait was startup; calling an already-running service brought it from minutes to seconds. Timeouts and retries handle a busy service, and failures are saved, so the UI shows the error instead of an endless spinner, even after a reload.",
+      },
+      {
+        choice: "Runs that don't get stuck",
+        why: "If another worker holds the lock on a run, the job goes back to the queue instead of dropping the notice that the calculation finished.",
+      },
+    ],
+    results: [
+      "Account managers create and run scores on their own, without data-science support.",
+      "AI justifications arrive in seconds instead of minutes, and failures are visible instead of silent.",
+    ],
+    note: "Covered by a confidentiality agreement: internal names, code and data are left out, and the diagram is a simplified view.",
   },
   {
     slug: "table-performance",
