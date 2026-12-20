@@ -23,7 +23,7 @@ export const site = {
     "Node.js",
     "PostgreSQL",
     "GraphQL",
-    "Headless CMS (Sanity)",
+    "CSS libraries",
     "Technical SEO",
     "Core Web Vitals",
     "Playwright",
