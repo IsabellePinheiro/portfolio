@@ -1,21 +1,21 @@
 # Isabelle Pinheiro · Portfolio
 
-My portfolio, built and maintained like a small production marketing site: fast, accessible, easy for search engines to understand, and with a contact form that never pretends a message was sent when it wasn't.
+My portfolio, built and maintained like a small production marketing site: fast, accessible, easy for search engines to understand, with light and dark themes.
 
 ## Highlights
 
-- **Static by default.** Every page is pre-rendered at build time. The contact form is the only part that ships client JavaScript.
+- **Static by default.** Every page is pre-rendered at build time. Only the theme switch and the typing animation ship client JavaScript.
 - **Technical SEO built in.** Per-page titles and descriptions, canonical URLs, generated Open Graph images (one per case study), `sitemap.xml`, `robots.txt`, and JSON-LD structured data (`Person`, `CreativeWork`, `BreadcrumbList`).
 - **Core Web Vitals first.** System fonts (no font downloads, no layout shift), no client-side data fetching, no third-party scripts.
 - **Accessible.** Semantic landmarks, skip link, visible focus states, labelled form fields with linked error messages.
-- **Reliable contact form.** Server-side validation, honeypot and minimum time-to-submit spam filters, delivery through Resend with a timeout, and an explicit fallback to direct email when delivery fails.
-- **Tested.** Validation and spam rules are covered by unit tests with Vitest.
+- **Light and dark themes.** Follows the system setting or the visitor's choice, applied before the first paint so there's no flash. Both themes pass WCAG AA contrast.
+- **Tested.** Content rules (unique slugs, valid dates, posts in order) are covered by unit tests with Vitest.
 
 Lighthouse (mobile, simulated): Performance 95 · Accessibility 100 · Best Practices 100 · SEO 100.
 
 ## Stack
 
-Next.js (App Router) · React · TypeScript · Tailwind CSS · Resend · Vitest
+Next.js (App Router) · React · TypeScript · Tailwind CSS · Vitest
 
 ## Content
 
@@ -29,7 +29,7 @@ Case studies, blog posts (linking to where each article was published) and site-
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in the values
+cp .env.example .env.local
 npm run dev
 ```
 
@@ -45,10 +45,7 @@ npm run dev
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public URL, used for canonical URLs, the sitemap and Open Graph |
-| `RESEND_API_KEY` | API key for sending contact form emails |
-| `CONTACT_TO_EMAIL` | Where messages are delivered |
-| `CONTACT_FROM_EMAIL` | Sender address (must be on a domain verified in Resend) |
 
 ## Deploying
 
-Import the repository on [Vercel](https://vercel.com/new), set the environment variables above, and deploy. Every push to `main` deploys automatically.
+Import the repository on [Vercel](https://vercel.com/new), set `NEXT_PUBLIC_SITE_URL`, and deploy. Every push to `main` deploys automatically.

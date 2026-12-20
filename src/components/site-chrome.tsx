@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Header() {
   return (
     <header className="border-b border-line">
-      <div className="container-page flex items-center justify-between gap-6 py-5">
+      <div className="container-page flex items-center gap-4 py-5 sm:gap-6">
         <Link href="/" className="whitespace-nowrap font-serif text-lg font-semibold">
           {site.name}
         </Link>
-        <nav aria-label="Main">
+        <nav aria-label="Main" className="ml-auto">
           <ul className="flex gap-4 text-sm sm:gap-7">
             <li><Link href="/#work" className="hover:text-accent-strong">Work</Link></li>
             <li className="hidden sm:block"><Link href="/#approach" className="hover:text-accent-strong">Approach</Link></li>
@@ -16,6 +17,7 @@ export function Header() {
             <li><Link href="/#contact" className="hover:text-accent-strong">Contact</Link></li>
           </ul>
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   );

@@ -10,12 +10,12 @@ import { TypingCode } from "@/components/typing-code";
 const codeCard = (
   <figure
     aria-label="A short code snippet describing Isabelle"
-    className="absolute left-0 top-0 z-10 rounded-xl bg-ink p-4 text-[0.75rem] leading-relaxed text-paper shadow-[0_24px_48px_-20px_rgba(84,26,26,0.6)] sm:text-[0.8rem] md:-left-12"
+    className="absolute left-0 top-0 z-10 rounded-xl bg-code-bg p-4 text-[0.75rem] leading-relaxed text-code-text shadow-[0_24px_48px_-20px_rgba(84,26,26,0.6)] sm:text-[0.8rem] md:-left-12"
   >
     <div aria-hidden="true" className="mb-3 flex gap-1.5">
       <span className="h-2.5 w-2.5 rounded-full bg-accent" />
       <span className="h-2.5 w-2.5 rounded-full bg-sand" />
-      <span className="h-2.5 w-2.5 rounded-full bg-paper/40" />
+      <span className="h-2.5 w-2.5 rounded-full bg-code-text/40" />
     </div>
     <TypingCode />
   </figure>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Footer, Header } from "@/components/site-chrome";
+import { themeScript } from "@/lib/theme";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -24,12 +25,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f1e2d1",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f1e2d1" },
+    { media: "(prefers-color-scheme: dark)", color: "#4a0920" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="antialiased">
+    // The inline script sets data-theme before hydration, so React is told to expect it.
+    <html lang="en" className="antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         {/* Without JavaScript the typing animation can't run, so show the full snippet. */}
         <noscript>

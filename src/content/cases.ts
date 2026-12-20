@@ -161,16 +161,16 @@ export const cases: CaseStudy[] = [
     slug: "this-site",
     title: "This site: a small marketing site, built like a real one",
     summary:
-      "A portfolio treated as a production marketing site: technical SEO, Core Web Vitals and a contact form that doesn't lose messages.",
+      "A portfolio treated as a production site: fast on any connection, accessible, easy for search engines to understand, with a light and a dark theme.",
     role: "Everything",
     year: "2026",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Resend", "Vitest"],
-    highlights: ["Static pages, almost no client JavaScript", "Structured data, sitemap and Open Graph", "Validated, spam-resistant contact form"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vitest"],
+    highlights: ["Static pages, almost no client JavaScript", "Structured data, sitemap and Open Graph", "Light and dark themes with no flash"],
     context: [
       "A portfolio is a small marketing site with one goal: turn a visit into a conversation. So I held it to the same standards I would apply to a company website.",
     ],
     problem: [
-      "Load fast on any connection, be easy for search engines to understand, look right when shared, and never silently lose a message.",
+      "Load fast on any connection, work for everyone, be easy for search engines to understand and look right when shared.",
     ],
     decisions: [
       {
@@ -179,7 +179,7 @@ export const cases: CaseStudy[] = [
       },
       {
         choice: "Static generation and almost no client JavaScript",
-        why: "Every page is pre-rendered. The contact form is the only interactive part, so it's the only part that ships JavaScript.",
+        why: "Every page is pre-rendered. Only the theme switch and the typing animation run in the browser, so they're the only parts that ship JavaScript.",
       },
       {
         choice: "System fonts instead of web fonts",
@@ -187,18 +187,21 @@ export const cases: CaseStudy[] = [
       },
       {
         choice: "Technical SEO built in",
-        why: "Per-page titles and descriptions, canonical URLs, Open Graph images, a sitemap, robots.txt, and JSON-LD structured data for the person and each case study.",
+        why: "Per-page titles and descriptions, canonical URLs, Open Graph images generated for every page, a sitemap, robots.txt, and JSON-LD structured data for the person, each case study and the blog.",
       },
       {
-        choice: "A contact form that treats messages as critical data",
-        why: "Input is validated on the server, bots are filtered with a hidden honeypot field and a minimum time-to-submit, and if delivery fails the visitor is told and offered a direct email link instead of a false success message.",
+        choice: "Dark mode without the flash",
+        why: "A tiny inline script applies the saved or system theme before the first paint, so dark-mode visitors never see a white flash. Both themes pass WCAG AA contrast.",
+      },
+      {
+        choice: "Motion that respects people",
+        why: "The typing animation reserves its final size up front, so it never shifts the layout. Screen readers get the full snippet, and visitors who prefer reduced motion see it complete.",
       },
     ],
     results: [
       "Every page is pre-rendered at build time.",
-      "Validation and spam rules are covered by unit tests.",
+      "Lighthouse: 100 for accessibility, best practices and SEO.",
     ],
-    note: "On a company site with real lead volume, I'd also store each submission before forwarding it to the CRM, retry failed deliveries, and alert on a sudden drop in submissions.",
     link: { label: "View the source on GitHub", href: "https://github.com/IsabellePinheiro/portfolio" },
   },
 ];

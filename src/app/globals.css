@@ -10,11 +10,31 @@
   --color-sand: #dcc3aa;
   --color-accent: #810b38;
   --color-accent-strong: #810b38;
+  --color-code-bg: #541a1a;
+  --color-code-text: #f1e2d1;
   --color-code-key: #dcc3aa;
   --color-code-string: #e9b8c4;
 
 --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+/*
+ * Dark mode: deep wine instead of black. Set on <html data-theme="dark"> by the
+ * inline script in layout.tsx (system preference or the visitor's choice).
+ * Every text pair passes WCAG AA (body text 12:1, muted 9:1, links 9:1).
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #4a0920;
+  --color-surface: #5e0a2a;
+  --color-ink: #f1e2d1;
+  --color-muted: #dcc3aa;
+  --color-line: #810b38;
+  --color-sand: #dcc3aa;
+  --color-accent: #e9b8c4;
+  --color-accent-strong: #e9b8c4;
+  --color-code-bg: #2e0614;
 }
 
 @layer base {
@@ -119,3 +139,8 @@
 @media (prefers-reduced-motion: reduce) {
   .caret-blink { animation: none; }
 }
+
+/* Theme toggle: show the icon for the mode you'd switch to. */
+.icon-sun { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }

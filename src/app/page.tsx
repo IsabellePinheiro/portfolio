@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Hero } from "@/components/hero";
 import portrait from "@/assets/isabelle.jpg";
-import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
 import { cases } from "@/content/cases";
 import { principles, site } from "@/content/site";
@@ -79,15 +78,14 @@ export default function Home() {
       </section>
 
       <section id="contact" aria-labelledby="contact-title" className="container-page mt-24 scroll-mt-8">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.2fr]">
-          <div>
-            <h2 id="contact-title" className="text-3xl font-semibold">Let&apos;s talk</h2>
-            <p className="mt-3 max-w-md leading-relaxed text-muted">
-              Have a role or a project in mind? Send a message, or reach me at{" "}
-              <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.
-            </p>
-          </div>
-          <ContactForm email={site.email} />
+        <div className="rounded-2xl border border-line bg-surface px-8 py-14 text-center sm:px-16">
+          <h2 id="contact-title" className="text-4xl font-semibold">Let&apos;s talk</h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">
+            Have a role or a project in mind? The best way to reach me is on LinkedIn.
+          </p>
+          <a href={site.links.linkedin} className="button mt-8">
+            Connect on LinkedIn <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
     </>
