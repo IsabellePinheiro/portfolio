@@ -31,6 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="antialiased">
       <body className="flex min-h-screen flex-col">
+        {/* Without JavaScript the typing animation can't run, so show the full snippet. */}
+        <noscript>
+          <style>{".typing-ghost{opacity:1!important}.typing-ghost+code{display:none}"}</style>
+        </noscript>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
           Skip to content
         </a>

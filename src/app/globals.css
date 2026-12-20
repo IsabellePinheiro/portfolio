@@ -100,3 +100,22 @@
     background: var(--color-surface);
   }
 }
+
+/* Typing animation caret (see components/typing-code.tsx). */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--color-sand);
+}
+.caret-blink {
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret-blink { animation: none; }
+}

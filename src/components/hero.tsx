@@ -1,10 +1,11 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
+import { TypingCode } from "@/components/typing-code";
 
 /**
- * The code card is static, so it's hoisted out of the component and built once
- * (rendering-hoist-jsx). Tokens use the palette's syntax colours.
+ * The card's frame is static, so it's hoisted out of the component and built
+ * once (rendering-hoist-jsx). Only the snippet inside is a client component.
  */
 const codeCard = (
   <figure
@@ -16,15 +17,7 @@ const codeCard = (
       <span className="h-2.5 w-2.5 rounded-full bg-sand" />
       <span className="h-2.5 w-2.5 rounded-full bg-paper/40" />
     </div>
-    <pre className="font-mono">
-      <code>
-        <span className="text-code-string">const</span> engineer = {"{"}
-        {"\n  "}<span className="text-code-key">name</span>: <span className="text-code-string">&quot;Isabelle&quot;</span>,
-        {"\n  "}<span className="text-code-key">stack</span>: [<span className="text-code-string">&quot;React&quot;</span>, <span className="text-code-string">&quot;Next.js&quot;</span>],
-        {"\n  "}<span className="text-code-key">cares</span>: [<span className="text-code-string">&quot;read 📚&quot;</span>, <span className="text-code-string">&quot;travel ✈️&quot;</span>],
-        {"\n"}{"}"};
-      </code>
-    </pre>
+    <TypingCode />
   </figure>
 );
 
@@ -32,11 +25,7 @@ export function Hero({ photo }: { photo: StaticImageData | null }) {
   return (
     <section className="container-page grid items-center gap-16 pb-20 pt-14 md:grid-cols-[1.15fr_1fr] md:pt-20">
       <div>
-        <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
-          Open to new roles
-        </p>
-        <p className="mt-8 text-lg text-muted">Hi, I&apos;m</p>
+        <p className="text-lg text-muted">Hi, I&apos;m</p>
         <h1 className="mt-1 text-5xl font-semibold leading-[1.05] sm:text-7xl">{site.name}</h1>
         <p className="mt-4 font-serif text-2xl text-accent sm:text-3xl">{site.role}</p>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
