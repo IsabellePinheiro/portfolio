@@ -13,13 +13,21 @@ const TOKENS: Token[] = [
   { text: '"Isabelle Pinheiro"', tone: "string" },
   { text: ",\n  " },
   { text: "stack", tone: "key" },
+  { text: ": {\n    " },
+  { text: "frontend", tone: "key" },
   { text: ": [" },
   { text: '"React"', tone: "string" },
   { text: ", " },
   { text: '"Next.js"', tone: "string" },
   { text: ", " },
   { text: '"TypeScript"', tone: "string" },
-  { text: "],\n  " },
+  { text: "],\n    " },
+  { text: "backend", tone: "key" },
+  { text: ": [" },
+  { text: '"Node.js"', tone: "string" },
+  { text: ", " },
+  { text: '"PostgreSQL"', tone: "string" },
+  { text: "],\n  },\n  " },
   { text: "hobbies", tone: "key" },
   { text: ": [\n    " },
   { text: '"read 📚"', tone: "string" },
@@ -44,7 +52,7 @@ const GRAPHEMES = TOKENS.map((token) => Array.from(segmenter.segment(token.text)
 const TOTAL = GRAPHEMES.reduce((sum, chars) => sum + chars.length, 0);
 
 const START_DELAY_MS = 500;
-const KEYSTROKE_MS = 38;
+const KEYSTROKE_MS = 26;
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 function subscribeToMotion(onChange: () => void) {
