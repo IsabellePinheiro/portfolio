@@ -59,14 +59,10 @@ export function Hero({ photo }: { photo: StaticImageData | null }) {
             </span>
           )}
         </div>
-        <dl className="absolute -bottom-6 left-0 z-10 grid grid-cols-2 gap-3 md:-left-8">
+        <dl className="absolute -bottom-6 left-0 z-10 md:-left-8">
           <div className="rounded-xl border border-line bg-surface px-4 py-3 shadow-sm">
             <dt className="text-xs text-muted">Experience</dt>
             <dd className="font-serif text-2xl text-accent">7 yrs</dd>
-          </div>
-          <div className="rounded-xl border border-line bg-surface px-4 py-3 shadow-sm">
-            <dt className="text-xs text-muted">Fastest fix</dt>
-            <dd className="font-serif text-2xl text-accent">10×</dd>
           </div>
         </dl>
       </div>
