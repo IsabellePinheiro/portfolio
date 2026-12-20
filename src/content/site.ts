@@ -7,7 +7,7 @@ export const site = {
   tagline:
     "I build fast, reliable web products with React, Next.js, TypeScript and Node.js, and I care about what they do for the business.",
   description:
-    "Portfolio of Isabelle Pinheiro, a senior full stack engineer focused on performance, technical SEO and reliable web products built with React, Next.js, TypeScript and Node.js.",
+    "Portfolio of Isabelle Pinheiro, a senior full stack engineer building web products with React, Next.js, TypeScript and Node.js, from SaaS platforms to e-commerce.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   email: "isabellepinheiro00@gmail.com",
   location: "Brazil · remote, overlapping with US hours",

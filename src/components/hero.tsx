@@ -40,8 +40,9 @@ export function Hero({ photo }: { photo: StaticImageData | null }) {
         <h1 className="mt-1 text-5xl font-semibold leading-[1.05] sm:text-7xl">{site.name}</h1>
         <p className="mt-4 font-serif text-2xl text-accent sm:text-3xl">{site.role}</p>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-          7 years building web products with React, Next.js, TypeScript and Node.js. I make them load
-          fast, rank well and never lose a lead.
+          7 years building web products with React, Next.js, TypeScript and Node.js, from data-heavy
+          SaaS platforms to e-commerce. I care about clean architecture, thoughtful UX and software
+          that feels fast.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <Link href="/#work" className="button">See my work <span aria-hidden="true">→</span></Link>

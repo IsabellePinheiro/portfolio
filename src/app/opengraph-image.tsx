@@ -28,7 +28,7 @@ export default function Image() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.05 }}>{site.name}</div>
           <div style={{ marginTop: 24, fontSize: 36, color: "#6e4b45", maxWidth: 950 }}>
-            Web products that load fast, rank well and never lose a lead.
+            Thoughtful, fast web products with React, Next.js and Node.js.
           </div>
         </div>
         <div style={{ display: "flex", height: 10, width: 160, background: "#810b38" }} />
