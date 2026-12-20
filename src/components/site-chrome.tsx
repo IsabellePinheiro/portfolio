@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { NavLink } from "@/components/nav-link";
 
 export function Header() {
   return (
-    <header className="border-b border-line">
+    <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
       <div className="container-page flex items-center gap-4 py-5 sm:gap-6">
         <Link href="/" className="whitespace-nowrap font-serif text-lg font-semibold">
           {site.name}
@@ -13,7 +14,7 @@ export function Header() {
           <ul className="flex gap-4 text-sm sm:gap-7">
             <li><Link href="/#work" className="hover:text-accent-strong">Work</Link></li>
             <li className="hidden sm:block"><Link href="/#approach" className="hover:text-accent-strong">Approach</Link></li>
-            <li><Link href="/blog" className="hover:text-accent-strong">Blog</Link></li>
+            <li><NavLink href="/blog">Blog</NavLink></li>
             <li><Link href="/#contact" className="hover:text-accent-strong">Contact</Link></li>
           </ul>
         </nav>

@@ -90,6 +90,9 @@ export default function Home() {
           <a href={site.links.linkedin} className="button mt-8">
             Connect on LinkedIn <span aria-hidden="true">↗</span>
           </a>
+          <p className="mt-5 text-sm text-muted">
+            or email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
         </div>
       </section>
     </>

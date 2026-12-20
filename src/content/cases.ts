@@ -110,7 +110,7 @@ export const cases: CaseStudy[] = [
     decisions: [
       {
         choice: "A shared, configuration-driven chart layer",
-        why: "New reports reuse one set of building blocks instead of one-off components, which kept behaviour and design consistent and made new chart types cheaper to add.",
+        why: "New reports reuse one set of building blocks instead of one-off components, which kept behavior and design consistent and made new chart types cheaper to add.",
       },
       {
         choice: "ECharts as the rendering engine",

@@ -1,6 +1,19 @@
 /**
  * Site-wide facts in one place, so metadata, JSON-LD and the UI never drift apart.
  */
+/**
+ * The public URL used for canonical links, the sitemap and Open Graph.
+ * An explicit NEXT_PUBLIC_SITE_URL wins (custom domain); on Vercel the
+ * production domain is picked up automatically, so a deploy never ships
+ * localhost URLs.
+ */
+function siteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = explicit ?? (vercel ? `https://${vercel}` : "http://localhost:3000");
+  return url.replace(/\/$/, "");
+}
+
 export const site = {
   name: "Isabelle Pinheiro",
   role: "Senior Full Stack Engineer",
@@ -8,7 +21,7 @@ export const site = {
     "I build fast, reliable web products with React, Next.js, TypeScript and Node.js, and I care about what they do for the business.",
   description:
     "Portfolio of Isabelle Pinheiro, a senior full stack engineer building web products with React, Next.js, TypeScript and Node.js, from SaaS platforms to e-commerce.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: siteUrl(),
   email: "isabellepinheiro00@gmail.com",
   location: "Brazil · remote, overlapping with US hours",
   links: {

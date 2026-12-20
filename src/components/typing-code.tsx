@@ -51,8 +51,8 @@ const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
 const GRAPHEMES = TOKENS.map((token) => Array.from(segmenter.segment(token.text), (s) => s.segment));
 const TOTAL = GRAPHEMES.reduce((sum, chars) => sum + chars.length, 0);
 
-const START_DELAY_MS = 500;
-const KEYSTROKE_MS = 26;
+const START_DELAY_MS = 150;
+const KEYSTROKE_MS = 12;
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 function subscribeToMotion(onChange: () => void) {

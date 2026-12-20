@@ -27,10 +27,10 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-paper: #4a0920;
-  --color-surface: #5e0a2a;
+  --color-surface: #651232;
   --color-ink: #f1e2d1;
   --color-muted: #dcc3aa;
-  --color-line: #810b38;
+  --color-line: #9a2c55;
   --color-sand: #dcc3aa;
   --color-accent: #e9b8c4;
   --color-accent-strong: #e9b8c4;

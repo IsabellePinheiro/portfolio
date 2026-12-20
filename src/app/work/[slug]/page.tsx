@@ -130,7 +130,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         ) : null}
       </div>
 
-      <nav aria-label="Next case study" className="mt-20 border-t border-line pt-8">
+      <aside className="mt-20 max-w-3xl rounded-xl border border-line bg-surface p-8">
+        <p className="font-serif text-2xl font-semibold">Want to talk about this project?</p>
+        <p className="mt-2 text-muted">I&apos;m happy to walk through the decisions in more detail.</p>
+        <div className="mt-5 flex flex-wrap items-center gap-4">
+          <a href={site.links.linkedin} className="button">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href={`mailto:${site.email}`} className="link text-sm">{site.email}</a>
+        </div>
+      </aside>
+
+      <nav aria-label="Next case study" className="mt-14 border-t border-line pt-8">
         <p className="text-sm text-muted">Next case study</p>
         <Link href={`/work/${next.slug}`} className="mt-1 inline-block font-serif text-2xl font-semibold hover:text-accent-strong">
           {next.title} <span aria-hidden="true">→</span>
