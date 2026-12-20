@@ -17,7 +17,7 @@ export default function Home() {
           url: site.url,
           email: `mailto:${site.email}`,
           sameAs: [site.links.github, site.links.linkedin, site.links.medium],
-          knowsAbout: site.skills,
+          knowsAbout: Object.values(site.skills).flat(),
         }}
       />
 
@@ -67,13 +67,17 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <div className="mt-12">
-          <h3 className="text-sm font-semibold uppercase tracking-widest text-muted">Tools I use most</h3>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {site.skills.map((skill) => (
-              <li key={skill} className="chip">{skill}</li>
-            ))}
-          </ul>
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
+          {Object.entries(site.skills).map(([group, tools]) => (
+            <div key={group}>
+              <h3 className="text-sm font-semibold uppercase tracking-widest text-muted">{group}</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {tools.map((tool) => (
+                  <li key={tool} className="chip">{tool}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 

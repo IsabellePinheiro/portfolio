@@ -16,19 +16,10 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/isabellepinheiro",
     medium: "https://medium.com/@isabellepinheiro00",
   },
-  skills: [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "PostgreSQL",
-    "GraphQL",
-    "Tailwind & CSS libraries",
-    "Technical SEO",
-    "Core Web Vitals",
-    "Playwright",
-    "Vitest",
-  ],
+  skills: {
+    Stack: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "GraphQL", "Tailwind & CSS libraries"],
+    "Quality & performance": ["Playwright", "Vitest", "Core Web Vitals", "Technical SEO"],
+  },
 } as const;
 
 export const principles = [

@@ -4,14 +4,14 @@ My portfolio, built and maintained like a small production marketing site: fast,
 
 ## Highlights
 
-- **Static by default.** Every page is pre-rendered at build time. Only the theme switch and the typing animation ship client JavaScript.
+- **Server-rendered by default.** Every page is pre-rendered at build time; only the theme switch and the typing animation are client components.
 - **Technical SEO built in.** Per-page titles and descriptions, canonical URLs, generated Open Graph images (one per case study), `sitemap.xml`, `robots.txt`, and JSON-LD structured data (`Person`, `CreativeWork`, `BreadcrumbList`).
 - **Core Web Vitals first.** System fonts (no font downloads, no layout shift), no client-side data fetching, no third-party scripts.
 - **Accessible.** Semantic landmarks, skip link, visible focus states, labelled form fields with linked error messages.
 - **Light and dark themes.** Follows the system setting or the visitor's choice, applied before the first paint so there's no flash. Both themes pass WCAG AA contrast.
 - **Tested.** Content rules (unique slugs, valid dates, posts in order) are covered by unit tests with Vitest.
 
-Lighthouse (mobile, simulated): Performance 95 · Accessibility 100 · Best Practices 100 · SEO 100.
+Lighthouse (mobile, simulated): Performance 95+ · Accessibility 100 · Best Practices 100 · SEO 100.
 
 ## Stack
 

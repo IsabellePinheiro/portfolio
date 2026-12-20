@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { caseFigures } from "@/components/case-figures";
 import { JsonLd } from "@/components/json-ld";
 import { cases, getCase } from "@/content/cases";
 import { site } from "@/content/site";
@@ -27,6 +28,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const item = getCase(slug);
   if (!item) notFound();
 
+  const Figure = item.figure ? caseFigures[item.figure] : null;
   const index = cases.findIndex((entry) => entry.slug === item.slug);
   const next = cases[(index + 1) % cases.length];
 
@@ -92,6 +94,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <p>{item.problem[0]}</p>
           )}
         </Section>
+
+        {Figure ? <Figure /> : null}
 
         <Section title="Key decisions">
           <ol className="grid gap-6">

@@ -5,6 +5,8 @@ export type Decision = {
   why: string;
 };
 
+import type { CaseFigure } from "@/components/case-figures";
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -21,11 +23,14 @@ export type CaseStudy = {
   /** Optional honest note: confidentiality, known limits, what I'd do next. */
   note?: string;
   link?: { label: string; href: string };
+  /** A visual summary shown before the decisions. */
+  figure?: CaseFigure;
 };
 
 export const cases: CaseStudy[] = [
   {
     slug: "fpinheiro-outonal",
+    figure: "order-flow",
     title: "A headless online store for a family plant nursery",
     summary:
       "Designed and built end-to-end: a Next.js storefront, a CMS the owner edits himself, and a payment flow that never sells the same order twice.",
@@ -124,6 +129,7 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: "table-performance",
+    figure: "speedup",
     title: "Cutting a critical table's load time from 17s to 1.7s",
     summary:
       "A 10x speed-up found by measuring instead of guessing: the cause was an inefficient GraphQL query, not the UI.",
@@ -165,7 +171,7 @@ export const cases: CaseStudy[] = [
     role: "Everything",
     year: "2026",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vitest"],
-    highlights: ["Static pages, almost no client JavaScript", "Structured data, sitemap and Open Graph", "Light and dark themes with no flash"],
+    highlights: ["Pre-rendered pages, two small client components", "Structured data, sitemap and Open Graph", "Light and dark themes with no flash"],
     context: [
       "A portfolio is a small marketing site with one goal: turn a visit into a conversation. So I held it to the same standards I would apply to a company website.",
     ],
@@ -178,8 +184,8 @@ export const cases: CaseStudy[] = [
         why: "I'm the only editor and the content changes rarely, so a CMS would add cost and complexity without benefit. It's the opposite call from the nursery store, where a non-technical owner edits daily. Same question, different answer.",
       },
       {
-        choice: "Static generation and almost no client JavaScript",
-        why: "Every page is pre-rendered. Only the theme switch and the typing animation run in the browser, so they're the only parts that ship JavaScript.",
+        choice: "Server-rendered by default",
+        why: "Every page is pre-rendered at build time. Only the theme switch and the typing animation are client components, so the browser runs almost none of my own code beyond the framework.",
       },
       {
         choice: "System fonts instead of web fonts",
@@ -200,7 +206,7 @@ export const cases: CaseStudy[] = [
     ],
     results: [
       "Every page is pre-rendered at build time.",
-      "Lighthouse: 100 for accessibility, best practices and SEO.",
+      "Lighthouse (mobile): 100 for accessibility, best practices and SEO; 95+ for performance.",
     ],
     link: { label: "View the source on GitHub", href: "https://github.com/IsabellePinheiro/portfolio" },
   },
