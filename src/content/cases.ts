@@ -169,7 +169,7 @@ export const cases: CaseStudy[] = [
       },
       {
         choice: "AI justifications: faster, and failures that stick",
-        why: "Requests are saved and queued. Each one used to start a new service instance, so most of the wait was startup; calling an already-running service brought it from minutes to seconds. Timeouts and retries handle a busy service, and failures are saved, so the UI shows the error instead of an endless spinner, even after a reload.",
+        why: "Requests are saved and queued. Each one used to start a new container, so people waited minutes, mostly on startup. Together with the data team, we moved to an already-running service: I migrated the backend to the new call, with timeouts and retries for a busy service, and company justifications dropped to about 20 seconds in testing. Failures are saved too, so the UI shows the error instead of an endless spinner, even after a reload.",
       },
       {
         choice: "Runs that don't get stuck",
@@ -178,7 +178,7 @@ export const cases: CaseStudy[] = [
     ],
     results: [
       "Account managers create and run scores on their own, without data-science support.",
-      "AI justifications arrive in seconds instead of minutes, and failures are visible instead of silent.",
+      "Company justifications in about 20 seconds instead of minutes in testing, and failures that are visible instead of silent.",
     ],
     note: "Covered by a confidentiality agreement: internal names, code and data are left out, and the diagram is a simplified view.",
   },
