@@ -173,7 +173,7 @@ export const cases: CaseStudy[] = [
       },
       {
         choice: "Runs that don't get stuck",
-        why: "If another worker holds the lock on a run, the job goes back to the queue instead of dropping the notice that the calculation finished.",
+        why: "If another worker holds the lock on a run, the job goes back to the queue instead of dropping the notice that the calculation finished. And a run with nothing to score now completes instead of waiting forever.",
       },
     ],
     results: [
