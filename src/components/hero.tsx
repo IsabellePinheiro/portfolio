@@ -10,7 +10,7 @@ import { TypingCode } from "@/components/typing-code";
 const codeCard = (
   <figure
     aria-label="A short code snippet describing Isabelle"
-    className="absolute left-0 top-0 z-10 rounded-xl bg-code-bg p-4 text-[0.64rem] leading-relaxed text-code-text shadow-[0_24px_48px_-20px_rgba(84,26,26,0.6)] sm:text-[0.8rem] md:-left-12"
+    className="relative z-10 -mt-20 w-fit rounded-xl bg-code-bg p-4 text-[0.64rem] leading-relaxed text-code-text shadow-[0_24px_48px_-20px_rgba(84,26,26,0.6)] sm:text-[0.8rem] md:-ml-12"
   >
     <div aria-hidden="true" className="mb-3 flex gap-1.5">
       <span className="h-2.5 w-2.5 rounded-full bg-accent" />
@@ -41,8 +41,7 @@ export function Hero({ photo }: { photo: StaticImageData | null }) {
       </div>
 
       <div className="relative mx-auto w-full max-w-sm md:mr-0">
-        {codeCard}
-        <div className="relative ml-auto mt-56 aspect-[4/5] w-[80%] overflow-hidden rounded-t-full rounded-b-3xl border-[6px] border-sand bg-surface">
+        <div className="relative ml-auto aspect-[4/5] w-[80%] overflow-hidden rounded-t-full rounded-b-3xl border-[6px] border-sand bg-surface">
           {photo ? (
             <Image
               src={photo}
@@ -59,7 +58,8 @@ export function Hero({ photo }: { photo: StaticImageData | null }) {
             </span>
           )}
         </div>
-        <dl className="absolute -bottom-6 left-0 z-10 md:-left-8">
+        {codeCard}
+        <dl className="absolute left-0 top-10 z-10 md:-left-8">
           <div className="rounded-xl border border-line bg-surface px-4 py-3 shadow-sm">
             <dt className="text-xs text-muted">Experience</dt>
             <dd className="font-serif text-2xl text-accent">7 yrs</dd>
