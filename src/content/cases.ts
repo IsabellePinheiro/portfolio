@@ -208,6 +208,10 @@ export const cases: CaseStudy[] = [
         why: "An inefficient GraphQL fragment was requesting far more than the table needed. Narrowing it removed most of the wait.",
       },
       {
+        choice: "Check the blast radius first",
+        why: "Before changing a shared piece of a GraphQL schema, I traced every place the fragment was used. It had been written only for this table, so narrowing it couldn't break another screen.",
+      },
+      {
         choice: "Then protect rendering for large datasets",
         why: "With thousands of rows, virtualization, pagination and memoization keep scrolling and interaction smooth as the data grows.",
       },
