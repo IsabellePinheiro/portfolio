@@ -42,7 +42,7 @@ export function Hero({ photo }: { photo: StaticImageData | null }) {
 
       <div className="relative mx-auto w-full max-w-sm md:mr-0">
         {codeCard}
-        <div className="relative ml-auto mt-56 aspect-[4/5] w-[80%] overflow-hidden rounded-t-full rounded-b-3xl border-[6px] border-sand bg-[#111]">
+        <div className="relative ml-auto mt-56 aspect-[4/5] w-[80%] overflow-hidden rounded-t-full rounded-b-3xl border-[6px] border-sand bg-surface">
           {photo ? (
             <Image
               src={photo}
