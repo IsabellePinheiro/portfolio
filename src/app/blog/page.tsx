@@ -35,7 +35,8 @@ export default function BlogPage() {
       <p className="eyebrow">Blog</p>
       <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Writing</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-        Notes on React, Next.js and the engineering habits that keep products fast and reliable.
+        Notes on JavaScript, React and performance. Originally published on{" "}
+        <a className="link" href={site.links.medium}>Medium</a>.
       </p>
 
       {posts.length > 0 ? (

@@ -52,7 +52,7 @@ export function Hero({ photo }: { photo: StaticImageData | null }) {
 
       <div className="relative mx-auto w-full max-w-sm md:mr-0">
         {codeCard}
-        <div className="relative ml-auto mt-24 aspect-[4/5] w-[80%] overflow-hidden rounded-t-full rounded-b-3xl border-[6px] border-sand bg-surface">
+        <div className="relative ml-auto mt-24 aspect-[4/5] w-[80%] overflow-hidden rounded-t-full rounded-b-3xl border-[6px] border-sand bg-[#111]">
           {photo ? (
             <Image
               src={photo}
@@ -64,7 +64,7 @@ export function Hero({ photo }: { photo: StaticImageData | null }) {
               className="object-cover"
             />
           ) : (
-            <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-serif text-7xl text-accent">
+            <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-surface font-serif text-7xl text-accent">
               IP
             </span>
           )}

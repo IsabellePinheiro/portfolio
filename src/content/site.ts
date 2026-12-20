@@ -14,6 +14,7 @@ export const site = {
   links: {
     github: "https://github.com/IsabellePinheiro",
     linkedin: "https://www.linkedin.com/in/isabellepinheiro",
+    medium: "https://medium.com/@isabellepinheiro00",
   },
   skills: [
     "React",

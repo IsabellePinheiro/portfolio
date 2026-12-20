@@ -29,6 +29,7 @@ export function Footer() {
         <ul className="flex gap-6">
           <li><a className="hover:text-ink" href={site.links.github}>GitHub</a></li>
           <li><a className="hover:text-ink" href={site.links.linkedin}>LinkedIn</a></li>
+          <li><a className="hover:text-ink" href={site.links.medium}>Medium</a></li>
           <li><a className="hover:text-ink" href={`mailto:${site.email}`}>Email</a></li>
         </ul>
       </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Hero } from "@/components/hero";
+import portrait from "@/assets/isabelle.jpg";
 import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
 import { cases } from "@/content/cases";
@@ -16,12 +17,12 @@ export default function Home() {
           jobTitle: site.role,
           url: site.url,
           email: `mailto:${site.email}`,
-          sameAs: [site.links.github, site.links.linkedin],
+          sameAs: [site.links.github, site.links.linkedin, site.links.medium],
           knowsAbout: site.skills,
         }}
       />
 
-      <Hero photo={null} />
+      <Hero photo={portrait} />
 
       <section id="work" aria-labelledby="work-title" className="container-page scroll-mt-8">
         <h2 id="work-title" className="text-3xl font-semibold">Selected work</h2>
