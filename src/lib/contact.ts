@@ -12,7 +12,7 @@ export type ContactInput = {
 export type ContactResult =
   | { ok: true; data: Omit<ContactInput, "company" | "elapsedMs"> }
   | { ok: false; reason: "spam" }
-  | { ok: false; reason: "invalid"; errors: Partial<Record<"name" | "email" | "message", string>> };
+  | { ok: false; reason: "invalid"; errors: FieldErrors };
 
 /** A person needs at least this long to read and fill in the form. */
 export const MIN_ELAPSED_MS = 2500;
@@ -41,7 +41,19 @@ export function validateContact(body: unknown): ContactResult {
   const name = text(raw.name);
   const email = text(raw.email);
   const message = text(raw.message);
-  const errors: Partial<Record<"name" | "email" | "message", string>> = {};
+  const errors = fieldErrors({ name, email, message });
+  if (Object.keys(errors).length > 0) return { ok: false, reason: "invalid", errors };
+  return { ok: true, data: { name, email, message } };
+}
+
+export type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
+
+/**
+ * Field rules shared by the browser (to catch mistakes before sending) and the
+ * server (the source of truth). Expects trimmed values.
+ */
+export function fieldErrors({ name, email, message }: { name: string; email: string; message: string }): FieldErrors {
+  const errors: FieldErrors = {};
 
   if (name === "") errors.name = "Please enter your name.";
   else if (name.length > LIMITS.name) errors.name = "That name is too long.";
@@ -53,8 +65,7 @@ export function validateContact(body: unknown): ContactResult {
   if (message.length < LIMITS.minMessage) errors.message = "Please write a little more.";
   else if (message.length > LIMITS.message) errors.message = "That message is too long.";
 
-  if (Object.keys(errors).length > 0) return { ok: false, reason: "invalid", errors };
-  return { ok: true, data: { name, email, message } };
+  return errors;
 }
 
 /** Escapes text before it goes into an HTML email. */

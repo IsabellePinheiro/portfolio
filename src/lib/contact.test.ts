@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { escapeHtml, MIN_ELAPSED_MS, validateContact } from "./contact";
+import { escapeHtml, fieldErrors, MIN_ELAPSED_MS, validateContact } from "./contact";
 
 const valid = {
   name: "Ada Lovelace",
@@ -43,5 +43,15 @@ describe("validateContact", () => {
 describe("escapeHtml", () => {
   it("neutralizes markup", () => {
     expect(escapeHtml(`<script>alert("x")</script>`)).toBe("&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;");
+  });
+});
+
+describe("fieldErrors", () => {
+  it("returns no errors for valid fields", () => {
+    expect(fieldErrors({ name: "Ada", email: "ada@example.com", message: "Hello there!" })).toEqual({});
+  });
+
+  it("flags empty fields, so an empty form is never sent", () => {
+    expect(Object.keys(fieldErrors({ name: "", email: "", message: "" })).sort()).toEqual(["email", "message", "name"]);
   });
 });

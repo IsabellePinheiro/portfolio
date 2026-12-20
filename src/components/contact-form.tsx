@@ -1,26 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { fieldErrors, type FieldErrors } from "@/lib/contact";
 
-type Status = "idle" | "sending" | "sent" | "failed";
-type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
+type Status = "idle" | "sent" | "failed";
 
 export function ContactForm({ email }: { email: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
+  // useTransition gives a built-in pending state instead of a manual "sending" flag.
+  const [isPending, startTransition] = useTransition();
   const renderedAt = useRef(0);
 
   useEffect(() => {
     renderedAt.current = Date.now();
   }, []);
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    setStatus("sending");
-    setErrors({});
+    const fields = {
+      name: String(data.get("name") ?? "").trim(),
+      email: String(data.get("email") ?? "").trim(),
+      message: String(data.get("message") ?? "").trim(),
+    };
+    // Catch mistakes before sending. The server checks again; this only saves a
+    // round trip and guarantees an invalid form never reaches the spam filter.
+    const errors = fieldErrors(fields);
+    setErrors(errors);
+    if (Object.keys(errors).length > 0) return;
+    startTransition(() => send(form, data));
+  }
 
+  async function send(form: HTMLFormElement, data: FormData) {
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -77,15 +90,15 @@ export function ContactForm({ email }: { email: string }) {
         <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {status === "failed" && (
+      {status === "failed" ? (
         <p role="alert" className="rounded-lg border border-accent/40 bg-accent/10 p-4">
           Sorry, the message couldn&apos;t be sent right now. Please email me directly at{" "}
           <a className="link" href={`mailto:${email}`}>{email}</a>.
         </p>
-      )}
+      ) : null}
 
-      <button type="submit" disabled={status === "sending"} className="button justify-self-start">
-        {status === "sending" ? "Sending…" : "Send message"}
+      <button type="submit" disabled={isPending} className="button justify-self-start">
+        {isPending ? "Sending…" : "Send message"}
       </button>
     </form>
   );
@@ -96,7 +109,7 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
     <div className="grid gap-2">
       <label htmlFor={id} className="text-sm font-medium">{label}</label>
       {children}
-      {error && <p id={`${id}-error`} className="text-sm text-accent-strong">{error}</p>}
+      {error ? <p id={`${id}-error`} className="text-sm text-accent-strong">{error}</p> : null}
     </div>
   );
 }

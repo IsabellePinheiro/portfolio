@@ -113,17 +113,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </ul>
         </Section>
 
-        {item.note && (
+        {item.note ? (
           <aside className="rounded-xl border-l-4 border-accent bg-surface p-6">
             <p className="leading-relaxed">{item.note}</p>
           </aside>
-        )}
+        ) : null}
 
-        {item.link && (
+        {item.link ? (
           <p>
             <a href={item.link.href} className="button">{item.link.label} <span aria-hidden="true">↗</span></a>
           </p>
-        )}
+        ) : null}
       </div>
 
       <nav aria-label="Next case study" className="mt-20 border-t border-line pt-8">
