@@ -7,8 +7,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
       <div className="container-page flex items-center gap-4 py-5 sm:gap-6">
-        <Link href="/" className="whitespace-nowrap font-serif text-lg font-semibold">
-          {site.name}
+        <Link
+          href="/"
+          aria-label={`${site.name}, home`}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-accent font-serif text-base font-semibold tracking-wide text-accent transition-colors hover:bg-accent hover:text-paper"
+        >
+          <span aria-hidden="true">IP</span>
         </Link>
         <nav aria-label="Main" className="ml-auto">
           <ul className="flex gap-4 text-sm sm:gap-7">
