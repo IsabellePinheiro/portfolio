@@ -21,7 +21,7 @@ const codeCard = (
         <span className="text-code-string">const</span> engineer = {"{"}
         {"\n  "}<span className="text-code-key">name</span>: <span className="text-code-string">&quot;Isabelle&quot;</span>,
         {"\n  "}<span className="text-code-key">stack</span>: [<span className="text-code-string">&quot;React&quot;</span>, <span className="text-code-string">&quot;Next.js&quot;</span>],
-        {"\n  "}<span className="text-code-key">cares</span>: [<span className="text-code-string">&quot;speed&quot;</span>, <span className="text-code-string">&quot;SEO&quot;</span>],
+        {"\n  "}<span className="text-code-key">cares</span>: [<span className="text-code-string">&quot;read 📚&quot;</span>, <span className="text-code-string">&quot;travel ✈️&quot;</span>],
         {"\n"}{"}"};
       </code>
     </pre>
