@@ -26,9 +26,9 @@ const TOKENS: Token[] = [
   { text: ", " },
   { text: '"travel ✈️"', tone: "string" },
   { text: ",\n    " },
-  { text: '"cook"', tone: "string" },
+  { text: '"cook 🍳"', tone: "string" },
   { text: ", " },
-  { text: '"play piano"', tone: "string" },
+  { text: '"play piano 🎹"', tone: "string" },
   { text: ",\n  ],\n};" },
 ];
 
