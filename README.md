@@ -19,7 +19,11 @@ Next.js (App Router) · React · TypeScript · Tailwind CSS · Resend · Vitest
 
 ## Content
 
-Case studies and site-wide facts live in `src/content/`. I'm the only editor and the content changes rarely, so a CMS would add cost without benefit.
+Case studies, blog posts (linking to where each article was published) and site-wide facts live in `src/content/`. I'm the only editor and the content changes rarely, so a CMS would add cost without benefit.
+
+## Agent skills
+
+`.claude/skills/vercel-react-best-practices` holds Vercel's React and Next.js performance rules, so AI coding agents working in this repository follow them.
 
 ## Running locally
 

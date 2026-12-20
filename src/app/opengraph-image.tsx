@@ -16,22 +16,22 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f6f3ee",
-          color: "#1d1a17",
+          background: "#f1e2d1",
+          color: "#541a1a",
           padding: "72px 80px",
           fontFamily: "serif",
         }}
       >
-        <div style={{ fontSize: 26, letterSpacing: 4, textTransform: "uppercase", color: "#8f3b17" }}>
+        <div style={{ fontSize: 26, letterSpacing: 4, textTransform: "uppercase", color: "#810b38" }}>
           {site.role}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.05 }}>{site.name}</div>
-          <div style={{ marginTop: 24, fontSize: 36, color: "#5c554d", maxWidth: 950 }}>
+          <div style={{ marginTop: 24, fontSize: 36, color: "#6e4b45", maxWidth: 950 }}>
             Web products that load fast, rank well and never lose a lead.
           </div>
         </div>
-        <div style={{ display: "flex", height: 10, width: 160, background: "#b4532a" }} />
+        <div style={{ display: "flex", height: 10, width: 160, background: "#810b38" }} />
       </div>
     ),
     size,

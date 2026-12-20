@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Hero } from "@/components/hero";
 import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
 import { cases } from "@/content/cases";
@@ -20,20 +21,7 @@ export default function Home() {
         }}
       />
 
-      <section className="container-page pb-20 pt-16 sm:pt-24">
-        <p className="eyebrow">{site.role}</p>
-        <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight sm:text-6xl">
-          Web products that load fast, rank well and never lose a lead.
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-          I&apos;m Isabelle, a full stack engineer with 7 years of experience. {site.tagline}
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Link href="#work" className="button">See my work</Link>
-          <Link href="#contact" className="link font-medium">Get in touch</Link>
-        </div>
-        <p className="mt-10 text-sm text-muted">{site.location}</p>
-      </section>
+      <Hero photo={null} />
 
       <section id="work" aria-labelledby="work-title" className="container-page scroll-mt-8">
         <h2 id="work-title" className="text-3xl font-semibold">Selected work</h2>
@@ -43,7 +31,7 @@ export default function Home() {
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {cases.map((item) => (
             <li key={item.slug}>
-              <article className="group relative flex h-full flex-col rounded-xl border border-line bg-surface p-7 transition-shadow hover:shadow-[0_8px_30px_-12px_rgba(29,26,23,0.25)]">
+              <article className="group relative flex h-full flex-col rounded-xl border border-line bg-surface p-7 transition-shadow hover:shadow-[0_8px_30px_-12px_rgba(84,26,26,0.25)]">
                 <p className="text-sm text-muted">{item.year}</p>
                 <h3 className="mt-2 text-2xl font-semibold leading-snug">
                   <Link href={`/work/${item.slug}`} className="after:absolute after:inset-0 group-hover:text-accent-strong">

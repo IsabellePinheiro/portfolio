@@ -24,20 +24,20 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f6f3ee",
-          color: "#1d1a17",
+          background: "#f1e2d1",
+          color: "#541a1a",
           padding: "72px 80px",
         }}
       >
-        <div style={{ fontSize: 26, letterSpacing: 4, textTransform: "uppercase", color: "#8f3b17" }}>
+        <div style={{ fontSize: 26, letterSpacing: 4, textTransform: "uppercase", color: "#810b38" }}>
           {`Case study · ${item?.year ?? ""}`}
         </div>
         <div style={{ display: "flex", fontSize: 68, fontWeight: 700, lineHeight: 1.1, maxWidth: 1040 }}>
           {item?.title ?? site.name}
         </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30, color: "#5c554d" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30, color: "#6e4b45" }}>
           <span>{site.name}</span>
-          <div style={{ display: "flex", height: 10, width: 160, background: "#b4532a" }} />
+          <div style={{ display: "flex", height: 10, width: 160, background: "#810b38" }} />
         </div>
       </div>
     ),

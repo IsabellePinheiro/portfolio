@@ -5,13 +5,14 @@ export function Header() {
   return (
     <header className="border-b border-line">
       <div className="container-page flex items-center justify-between gap-6 py-5">
-        <Link href="/" className="font-serif text-lg font-semibold">
+        <Link href="/" className="whitespace-nowrap font-serif text-lg font-semibold">
           {site.name}
         </Link>
         <nav aria-label="Main">
-          <ul className="flex gap-5 text-sm sm:gap-7">
+          <ul className="flex gap-4 text-sm sm:gap-7">
             <li><Link href="/#work" className="hover:text-accent-strong">Work</Link></li>
-            <li><Link href="/#approach" className="hover:text-accent-strong">Approach</Link></li>
+            <li className="hidden sm:block"><Link href="/#approach" className="hover:text-accent-strong">Approach</Link></li>
+            <li><Link href="/blog" className="hover:text-accent-strong">Blog</Link></li>
             <li><Link href="/#contact" className="hover:text-accent-strong">Contact</Link></li>
           </ul>
         </nav>
