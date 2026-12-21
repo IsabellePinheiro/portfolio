@@ -106,7 +106,7 @@ export const cases: CaseStudy[] = [
     problem: [
       "Support many chart types across very different data domains without building a new component for every report.",
       "Keep reports fast with real-time data and large datasets.",
-      "Stay flexible about the charting library, which the team was likely to change.",
+      "Stay flexible about the charting library, which was likely to change.",
     ],
     decisions: [
       {
@@ -119,7 +119,7 @@ export const cases: CaseStudy[] = [
       },
       {
         choice: "Screens never talk to the chart library directly",
-        why: "When the team standardized on ECharts, moving away from the previous library for canvas rendering, better handling of large datasets and more chart types, the wrappers kept the same API. Switching libraries touched very little screen code.",
+        why: "When the company switched to ECharts, moving away from the previous library for canvas rendering, better handling of large datasets and more chart types, the wrappers kept the same API. Switching libraries touched very little screen code.",
       },
     ],
     results: [
