@@ -244,7 +244,7 @@ export const cases: CaseStudy[] = [
       },
       {
         choice: "Server-rendered by default",
-        why: "Every page is pre-rendered at build time. Only the theme switch and the typing animation are client components, so the browser runs almost none of my own code beyond the framework.",
+        why: "Every page is pre-rendered at build time. Only the theme switch and the typing animation are client components of mine; the one other script is the small Speed Insights beacon. The browser runs almost none of my own code beyond the framework.",
       },
       {
         choice: "System fonts instead of web fonts",
@@ -257,6 +257,10 @@ export const cases: CaseStudy[] = [
       {
         choice: "Dark mode without the flash",
         why: "A tiny inline script applies the saved or system theme before the first paint, so dark-mode visitors never see a white flash. Both themes pass WCAG AA contrast.",
+      },
+      {
+        choice: "Measured with real visitors, not only Lighthouse",
+        why: "Lighthouse is a lab test on one simulated phone. Vercel Speed Insights reports Core Web Vitals from real visits, which matters because a small site never gets enough traffic for Google's field data.",
       },
       {
         choice: "Motion that respects people",

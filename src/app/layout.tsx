@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Footer, Header } from "@/components/site-chrome";
 import { themeScript } from "@/lib/theme";
 import { site } from "@/content/site";
@@ -51,6 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        {/* Real-user Core Web Vitals; Lighthouse only measures a lab run. */}
+        <SpeedInsights />
       </body>
     </html>
   );
