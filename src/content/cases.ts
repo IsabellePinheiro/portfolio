@@ -119,7 +119,7 @@ export const cases: CaseStudy[] = [
       },
       {
         choice: "Screens never talk to the chart library directly",
-        why: "When the company switched to ECharts, moving away from the previous library for canvas rendering, better handling of large datasets and more chart types, the wrappers kept the same API. Switching libraries touched very little screen code.",
+        why: "When leadership switched to ECharts, moving away from the previous library for canvas rendering, better handling of large datasets and more chart types, the wrappers kept the same API. Switching libraries touched very little screen code.",
       },
     ],
     results: [
