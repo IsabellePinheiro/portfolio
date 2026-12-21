@@ -240,7 +240,7 @@ export const cases: CaseStudy[] = [
     decisions: [
       {
         choice: "Content in code, no CMS",
-        why: "I'm the only editor and the content changes rarely, so a CMS would add cost and complexity without benefit. It's the opposite call from the nursery store, where a non-technical owner edits daily. Same question, different answer.",
+        why: "I'm the only editor and the content changes rarely, so a CMS would add cost and complexity without benefit. It's the opposite call from the nursery store, where a non-technical owner edits. Same question, different answer.",
       },
       {
         choice: "Server-rendered by default",
