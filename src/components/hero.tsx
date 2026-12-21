@@ -48,6 +48,7 @@ export function Hero({ photo }: { photo: StaticImageData | null }) {
               alt={`Portrait of ${site.name}`}
               fill
               preload
+              fetchPriority="high"
               placeholder="blur"
               sizes="(min-width: 768px) 320px, 80vw"
               className="object-cover"
