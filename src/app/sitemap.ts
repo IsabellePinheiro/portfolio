@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 import { cases } from "@/content/cases";
 import { site } from "@/content/site";
 
+/**
+ * URLs only: Google ignores changefreq and priority, and lastmod is left
+ * out because there's no reliable per-page modification date to report.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: site.url, changeFrequency: "monthly", priority: 1 },
-    { url: `${site.url}/blog`, changeFrequency: "monthly", priority: 0.6 },
-    ...cases.map((item) => ({
-      url: `${site.url}/work/${item.slug}`,
-      changeFrequency: "yearly" as const,
-      priority: 0.8,
-    })),
+    { url: site.url },
+    { url: `${site.url}/blog` },
+    ...cases.map((item) => ({ url: `${site.url}/work/${item.slug}` })),
   ];
 }
