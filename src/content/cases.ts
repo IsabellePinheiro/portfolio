@@ -70,7 +70,7 @@ export const cases: CaseStudy[] = [
       },
       {
         choice: "An idempotent webhook with a single transaction",
-        why: "Each order's ID is derived from the Stripe session, and the order plus the stock decrement are written in one all-or-nothing transaction. If Stripe delivers the same event twice, nothing is processed twice.",
+        why: "Each order's ID is derived from the Stripe session, and the order plus the stock decrement are written in one all-or-nothing transaction. When Stripe retries an event, the order is recognized and skipped. Two copies of the same event arriving at the very same moment could still slip through; a create-only write would close that gap.",
       },
       {
         choice: "No personal data in the CMS",
